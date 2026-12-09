@@ -1,0 +1,99 @@
+/* ============================================================
+   MDIVED — responsive behaviour
+   Mobile-first; breakpoints refine the layout upward.
+   ============================================================ */
+
+/* ---------- Small mobile (320–399px) ---------- */
+
+@media (max-width: 399px) {
+  .hero-actions .button {
+    width: 100%;
+  }
+
+  .brand-logo {
+    height: 28px;
+  }
+}
+
+/* ---------- Tablet and up (≥ 720px) ---------- */
+
+@media (min-width: 720px) {
+  .feature-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-top {
+    grid-template-columns: minmax(220px, 1fr) 2fr;
+  }
+
+  .footer-columns {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .mission-vision {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .editorial {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .editorial.flip .editorial-media {
+    order: 2;
+  }
+
+  .founder-feature .portrait-frame {
+    order: 2;
+  }
+}
+
+/* ---------- Desktop (≥ 980px): show primary nav, hide hamburger ---------- */
+
+@media (min-width: 980px) {
+  .primary-nav {
+    display: block;
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+
+  .mobile-drawer,
+  .drawer-backdrop {
+    display: none !important;
+  }
+
+  .feature-grid.quad {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .feature-grid.trio {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ---------- Wide desktop (≥ 1280px) ---------- */
+
+@media (min-width: 1280px) {
+  .hero {
+    padding-block: clamp(120px, 14vw, 180px);
+  }
+}
+
+/* ---------- Reduced transparency / print ---------- */
+
+@media print {
+  .site-header,
+  .mobile-drawer,
+  .drawer-backdrop,
+  .search-panel,
+  .back-to-top,
+  .skip-link {
+    display: none !important;
+  }
+
+  body {
+    color: #000000;
+    background: #ffffff;
+  }
+}

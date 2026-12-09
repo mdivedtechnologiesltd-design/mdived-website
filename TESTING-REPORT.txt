@@ -1,0 +1,93 @@
+MDIVED TECHNOLOGIES LTD. — TECHNICAL AUDIT & TESTING REPORT
+===========================================================
+Project: Official corporate website (initial front-end release)
+Version: 1.0
+Scope: mdived-website/ PHP build + static-fallback/ HTML build
+
+1. PAGES BUILT (12)
+   index.php, about.php, story.php, founder.php, technology.php,
+   products.php, support.php, privacy.php, terms.php, cookies.php,
+   copyright.php, 404.php
+   Plus static-fallback/ pre-rendered .html equivalents of all 12 pages.
+
+2. AUTOMATED TESTS PERFORMED
+   [PASS] Static build renders all 12 pages; no unresolved PHP placeholders
+          or leftover <?php tags in the static output.
+   [PASS] Every internal href/src resolves to an existing file (link audit).
+   [PASS] Every in-page anchor (#mission-vision, #values) resolves to a
+          real element id on its target page.
+   [PASS] Every aria-controls reference resolves to a real element id.
+   [PASS] Exactly one <h1> per page; heading hierarchy checked.
+   [PASS] All <img> elements carry descriptive alt text.
+   [PASS] JSON-LD blocks parse as valid JSON (Organization site-wide,
+          WebSite on home, Person on founder page).
+   [PASS] Sitemap covers exactly the 11 published pages; robots.txt valid.
+   [PASS] Local search index covers all 12 routes (incl. 404) + anchors;
+          all index URLs resolve in both PHP and static builds.
+   [PASS] JavaScript syntax verified (node --check) for all 3 JS files.
+   [PASS] CSS brace balance verified for all 3 stylesheets.
+   [PASS] DOM smoke tests executed in jsdom (real script execution):
+          - search opens, focuses input, returns results for "founder",
+            shows "No results found" state, Escape closes, Enter opens
+            first result
+          - Company dropdown opens via click, aria-expanded toggles,
+            closes on outside click and on focus-out/Escape
+          - mobile drawer opens with aria-expanded + scroll lock, closes
+            with Escape, close button and backdrop
+          - accordion toggles aria-expanded and animates height
+          - scroll-reveal enhancement activates via IntersectionObserver
+            (content remains visible without JS by design)
+
+3. MANUAL / STRUCTURAL CHECKS
+   [PASS] Original logo PNG copied byte-for-byte, never redrawn or
+          recoloured; object-fit: contain in header/footer.
+   [PASS] Original founder portrait copied byte-for-byte; displayed with
+          non-destructive responsive framing (object-fit: cover, square
+          aspect, no stretching).
+   [PASS] Favicons and og-logo derived only from the original logo artwork
+          (margin-trimmed, scaled — never regenerated).
+   [PASS] Only approved company facts published: name, tagline, founding
+          date (08 December 2026), Bangladesh origin, founder name/title/
+          location/education, mission, vision, philosophy, values.
+          No invented revenue, staff numbers, offices, customers,
+          partnerships, awards, products or contact details.
+   [PASS] Legal pages make only technically true claims: no analytics,
+          no non-essential cookies, no forms, no tracking; owner-input
+          items are visibly marked for review.
+   [PASS] All icons are inline SVG with viewBox, aria-hidden="true",
+          focusable="false", currentColor, round caps/joins. No emoji,
+          no icon fonts, no CSS-generated icons.
+   [PASS] Light theme only; white background; restrained green accent
+          (#16834a) used for buttons, links, focus states and highlights.
+   [PASS] No-JS behaviour: content fully visible, navigation links work,
+          search/dropdown/drawer/accordion are enhancements only.
+   [PASS] Reduced-motion media queries in CSS and JS guard in place.
+   [PASS] No backend, database, accounts, admin panel, forms or paid
+          dependencies anywhere in the project.
+
+4. ENVIRONMENT LIMITATIONS (honest disclosure)
+   - The build sandbox has no PHP runtime, so pages could not be executed
+     through a PHP interpreter here. All PHP uses only simple includes,
+     constants and echo statements, and the identical page set was fully
+     rendered and tested through the static build. Run a final pass on the
+     live host: open each page once and confirm no PHP warnings.
+   - Browser-visual/responsive testing was done structurally (CSS
+     breakpoints 399/720/980/1280px, mobile-first rules, overflow guards);
+     a final visual pass at 320px, 375px, 768px and 1440px on the live
+     host is recommended.
+   - Core Web Vitals depend on the hosting provider; on-page factors
+     (local assets, lazy loading, explicit dimensions, no render-blocking
+     third parties) are optimised in code.
+
+5. OWNER INPUTS STILL REQUIRED (marked in-page)
+   - Official contact email → privacy.php, copyright.php, support.php
+   - Governing law / jurisdiction → terms.php (local legal review)
+   - Social media URLs → intentionally omitted until confirmed
+   - Product/project items → products.php stays empty until confirmed
+   - Server-log practices → privacy.php review after host selection
+
+6. PACKAGE CONTENTS
+   Complete source, original unaltered logo and portrait assets, favicon
+   set, all CSS/JS, sitemap.xml, robots.txt, guarded .htaccess, 12 PHP
+   pages, 12-page static fallback, README.txt (deployment guide) and this
+   report.

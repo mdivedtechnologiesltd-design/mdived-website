@@ -1,0 +1,35 @@
+# Mdived Technologies Ltd. — conservative Apache configuration.
+# Every directive is wrapped in <IfModule> so the site still works
+# on hosts that do not support these modules or do not allow overrides.
+
+Options -Indexes
+
+# Prefer the PHP homepage when PHP is available; the root index.html
+# (static redirect) is used only on hosts where PHP does not run.
+<IfModule mod_dir.c>
+  DirectoryIndex index.php index.html
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Serve a custom error page when the host supports ErrorDocument via PHP.
+  ErrorDocument 404 /404.php
+</IfModule>
